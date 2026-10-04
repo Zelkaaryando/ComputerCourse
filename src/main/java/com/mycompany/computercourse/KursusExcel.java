@@ -1,0 +1,20 @@
+package com.mycompany.computercourse;
+
+public class KursusExcel extends Paket {
+    private int jumlahRumus;
+    
+    public KursusExcel(String nama, String tutor, int durasi, int jumlahRumus) {
+        super(nama, tutor, durasi);
+        this.jumlahRumus = jumlahRumus;
+    }
+    
+    @Override
+    public void tampilkanInfo() {
+        System.out.printf("Kursus Excel] Nama: %-15s | tutor: %-10s | Durasi: %d | Rumus: %d Rum%n",
+                          this.nama, this.tutor, this.durasi, this.jumlahRumus);
+    }
+    @Override
+    public void metodeBelajar() {
+        System.out.println(" Kursus Excel dilakukan dengan praktik menggunakan spreadsheet atau excel");
+    }
+}
