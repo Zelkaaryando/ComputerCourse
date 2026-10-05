@@ -30,15 +30,18 @@ public class ComputerCourse {
         if (!ditemukan) System.out.println("Paket tidak ditemukan.");
     }
 
+    public static void simulasiBelajar(Paket item) {
+        item.metodeBelajar();
+    }
+    
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        
-        Paket[] daftarPaket = new Paket[50];
+        Paket[] daftarPaket = new Paket[10];
         
         int jumlahPaket = 0;
         Boolean isRunning = true;
         
-        System.out.println("====================================");
+        System.out.println("========================================");
         System.out.println("       Welcome to Computer Course       ");
         System.out.println("========================================");
         
@@ -59,7 +62,8 @@ public class ComputerCourse {
                         System.out.println("\n-- Pilih Jenis Paket --");
                         System.out.println("1. Kursus Word");
                         System.out.println("2. Kursus Excel");
-                        System.out.print("Pilihan (1/2): ");
+                        System.out.println("3. Kursus Ppt");
+                        System.out.print("Pilihan (1/2/3): ");
                         
                         int jenis = scanner.nextInt();
                         scanner.nextLine();
@@ -84,6 +88,10 @@ public class ComputerCourse {
                             int rumus = scanner.nextInt();
                             scanner.nextLine();
                             daftarPaket[jumlahPaket] = new KursusExcel(namaBaru, tutorBaru, durasiBaru, rumus);
+                        } else if (jenis == 3) {
+                            System.out.println("Masukkan Jenis Template: ");
+                            String template = scanner.nextLine();
+                            daftarPaket[jumlahPaket] = new KursusPpt(namaBaru, tutorBaru, durasiBaru, template);
                         }
                         
                         jumlahPaket++;
@@ -101,8 +109,8 @@ public class ComputerCourse {
                         for (int i = 0; i < jumlahPaket; i++) {
                             System.out.print((i + 1) + ". ");
                             daftarPaket[i].tampilkanInfo();
-                            daftarPaket[i].metodeBelajar();
-                            System.out.println();
+                            simulasiBelajar(daftarPaket[i]);
+                            System.out.println("");
                         }
                         
                         System.out.println("\n* Total Paket yang terdaftar: " + Paket.totalPaketBerhasilDitambahkan);
