@@ -1,13 +1,16 @@
 package com.mycompany.computercourse;
 
-public class Paket {
+public abstract class Paket {
     protected String nama;
     protected String tutor;
     protected int durasi;
     
     public static int totalPaketBerhasilDitambahkan = 0;
     
-    public Paket(String nama, String tutor, int durasi) {
+    public Paket(String nama, String tutor, int durasi) throws Exception {
+        if (durasi <=0) {
+            throw new Exception("Durasi tidak valid (tidak boleh nol atau negatif");
+        }
         this.nama = nama;
         this.tutor = tutor;
         this.durasi = durasi;
@@ -25,4 +28,6 @@ public class Paket {
     public void metodeBelajar() {
         System.out.println("Kursus dilakukan dengan pembelajaran dan arahan dari tutor.");
     }
+    
+    public abstract void tampilkanMateri();
 }
