@@ -1,6 +1,10 @@
 package com.mycompany.computercourse;
 
-public abstract class Paket {
+import java.io.Serializable;
+
+public abstract class Paket implements Serializable {
+    private static final long  seriaVersionUID = 1L;
+    
     protected String nama;
     protected String tutor;
     protected int durasi;

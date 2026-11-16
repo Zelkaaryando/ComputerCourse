@@ -13,6 +13,7 @@ public class ComputerCourse {
         Scanner scanner = new Scanner(System.in);
         CourseCenter coreCenter  = new  CourseCenter("Course Center Official");
         coreCenter.bukaCourseCenter();
+        coreCenter.muatDataDariFile();
         
         boolean isRunning = true;
         
@@ -26,9 +27,10 @@ public class ComputerCourse {
             System.out.println("2. Lihat Jenis Paket");
             System.out.println("3. Cari Paket");
             System.out.println("4. Manajemen Anggota");
-            System.out.println("5. Pendaftaran (Demo Association)");
-            System.out.println("6. Keluar");
-            System.out.printf("Pilih menu 1 - 6!: ");
+            System.out.println("5. Pendaftaran");
+            System.out.println("6. Baca File Log Transaksi (Demo File I/O Teks)");
+            System.out.println("7. Simpan & Keluar");
+            System.out.printf("Pilih menu 1 - 7!: ");
             
             try {
                 int pilihan = scanner.nextInt();
@@ -139,6 +141,13 @@ public class ComputerCourse {
                 
                 case 6 -> {
                     System.out.println("Terimakasih telah mengakses Computer Course");
+                    isRunning = false;
+                }
+                
+                case 7 -> {
+                    System.out.println("Menyimpan sesi ke database internal...");
+                    coreCenter.simpanDataKeFile();
+                    System.out.println("Terima kasih telah menggunakan Computer Course!");
                     isRunning = false;
                 }
 
