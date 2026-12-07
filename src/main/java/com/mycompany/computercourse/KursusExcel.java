@@ -10,8 +10,8 @@ public class KursusExcel extends Paket implements DapatPraktik, DapatSertifikat 
     }
     
     @Override
-    public void tampilkanInfo() {
-        System.out.printf("Kursus Excel] Nama: %-15s | tutor: %-10s | Durasi: %d | Rumus: %d Rum%n",
+    public String getInfoTeks() {
+        return String.format("Kursus Excel] Nama: %-15s | tutor: %-10s | Durasi: %d | Rumus: %d Rum%n",
                           this.nama, this.tutor, this.durasi, this.jumlahRumus);
     }
     @Override

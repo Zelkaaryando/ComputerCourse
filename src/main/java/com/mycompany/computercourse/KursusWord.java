@@ -11,8 +11,8 @@ public class KursusWord extends Paket implements DapatPraktik {
     }
     
     @Override
-    public void tampilkanInfo() {
-        System.out.printf("Kursus Word] Nama: %-15s | tutor: %-10s | Durasi: %d | Materi: %d Mat%n",
+    public String getInfoTeks() {
+        return String.format("Kursus Word] Nama: %-15s | tutor: %-10s | Durasi: %d | Materi: %d Mat%n",
                           this.nama, this.tutor, this.durasi, this.jumlahMateri);
     }
     @Override

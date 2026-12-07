@@ -10,8 +10,8 @@ public class KursusPpt extends Paket implements DapatSertifikat {
     }
     
     @Override
-    public void tampilkanInfo() {
-        System.out.printf("[KursusPpt]   Judul: %-15s | Tutor: %-10s | Durasi: %d | Template: %s%n",
+    public String getInfoTeks() {
+        return String.format("[KursusPpt]   Judul: %-15s | Tutor: %-10s | Durasi: %d | Template: %s%n",
                 this.nama, this.tutor, this.durasi, this.jenisTemplate);
     }
     

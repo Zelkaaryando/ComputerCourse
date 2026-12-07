@@ -22,6 +22,48 @@ public class CourseCenter {
         this.dataPeserta = new HashMap<>();
     }
     
+    public String getNamaGedung() {
+        return this.namaGedung;
+    }
+    
+    public int getJumlahPeserta(){
+        return this.dataPeserta.size();
+    }
+    
+    public String getSemuaKoleksiTeks() {
+        if (daftarPaket.isEmpty()) {
+        return "Belum ada koleksi yang tersimpan di perpustakaan.";
+    }
+    StringBuilder sb = new StringBuilder();
+    for (int i = 0; i < daftarPaket.size(); i++) {
+        sb.append(i + 1).append(". ")
+          .append(daftarPaket.get(i).getInfoTeks())
+          .append("\n");
+    }
+    return sb.toString();
+}
+
+// Pencarian real-time (Live Search) untuk KeyEvent di GUI
+public String cariKoleksiLiveTeks(String kataKunci) {
+    if (kataKunci == null || kataKunci.trim().isEmpty()) {
+        return getSemuaKoleksiTeks();
+    }
+    StringBuilder sb = new StringBuilder();
+    int nomor = 1;
+    for (Paket k : daftarPaket) {
+        if (k.getNama().toLowerCase().contains(kataKunci.trim().toLowerCase())) {
+            sb.append(nomor++).append(". ")
+              .append(k.getInfoTeks())
+              .append("\n");
+        }
+    }
+    if (sb.length() == 0) {
+        return "Tidak ada koleksi yang cocok dengan kata kunci: \"" + kataKunci + "\"";
+    }
+    return sb.toString();
+}
+    
+    
     public void simpanDataKeFile() {
         try {
             FileOutputStream fileKeluar = new FileOutputStream("data_coursecenter.dat");
@@ -103,7 +145,7 @@ public class CourseCenter {
         }
         for (int i = 0; i < daftarPaket.size(); i++) {
             System.out.print((i +1) + ". ");
-            daftarPaket.get(i).tampilkanInfo();
+            daftarPaket.get(i).getInfoTeks();
         }
     }
     
@@ -112,7 +154,7 @@ public class CourseCenter {
         boolean ditemukan = false;
         for (Paket p : daftarPaket) {
             if (p.getNama().equalsIgnoreCase(nama)) {
-                p.tampilkanInfo();
+                p.getInfoTeks();
                 ditemukan = true;
             }
         }

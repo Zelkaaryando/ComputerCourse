@@ -24,8 +24,8 @@ public abstract class Paket implements Serializable {
     public String getNama() { return this.nama; }
     public int getDurasi() { return this.durasi; }
     
-    public void tampilkanInfo() {
-        System.out.printf("Judul: %-20s | Pengarang: %-15s | Tahun: %d%n",
+    public String getInfoTeks() {
+        return String.format("Judul: %-20s | Pengarang: %-15s | Tahun: %d%n",
                 this.nama, this.tutor, this.durasi);
     }
     
