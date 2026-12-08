@@ -181,4 +181,57 @@ public String cariKoleksiLiveTeks(String kataKunci) {
     public Peserta getPeserta(String id) { return dataPeserta.get(id); }
     public Paket getPaketInt(int index) { return daftarPaket.get(index); }
     public int getJumlahPaket() { return daftarPaket.size(); }
+
+
+    public void setNamaGedung(String namaGedung) {
+        this.namaGedung = namaGedung;
+    }
+
+    public boolean isidTerdaftar(String id) {
+        return dataPeserta.containsKey(id);
+    }
+
+    public ArrayList<Paket> getDaftarPaket() {
+        return this.daftarPaket;
+    }
+
+    public ArrayList<Peserta> getDaftarPeserta() {
+        return new ArrayList<>(this.dataPeserta.values());
+    }
+
+    public void hapusKoleksi(int index) {
+        if (index < 0 || index >= daftarPaket.size()) {
+            throw new IndexOutOfBoundsException("Indeks koleksi tidak valid.");
+        }
+        daftarPaket.remove(index);
+        Paket.totalPaketBerhasilDitambahkan = daftarPaket.size();
+    }
+
+    // Mengembalikan objek Koleksi atau melempar Custom Exception
+    public Paket cariKoleksiObjek(String nama) throws PaketTidakDitemukanException {
+        for (Paket p : daftarPaket) {
+            if (p.getNama().equalsIgnoreCase(nama.trim())) {
+                return p;
+            }
+        }
+        throw new PaketTidakDitemukanException(
+                "Koleksi dengan judul '" + nama + "' tidak terdaftar di sistem.");
+    }
+
+    // Membaca isi log_transaksi.txt ke dalam String untuk TextArea GUI
+    public String bacaLogTransaksiTeks() {
+        File fileLog = new File("log_transaksi.txt");
+        if (!fileLog.exists()) {
+            return "Belum ada catatan transaksi pada log_transaksi.txt.";
+        }
+        StringBuilder sb = new StringBuilder();
+        try (Scanner mesinBaca = new Scanner(fileLog)) {
+            while (mesinBaca.hasNextLine()) {
+                sb.append(mesinBaca.nextLine()).append("\n");
+            }
+        } catch (FileNotFoundException e) {
+            return "Gagal membaca file log: " + e.getMessage();
+        }
+        return sb.toString();
+    }
 }
