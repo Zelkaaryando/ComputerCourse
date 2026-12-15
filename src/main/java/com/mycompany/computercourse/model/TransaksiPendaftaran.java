@@ -1,17 +1,19 @@
-package com.mycompany.computercourse;
+package com.mycompany.computercourse.model;
 
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
 
 public class TransaksiPendaftaran {
+    
+    public static final String DEFAULT_FILE_LOG = "log_transaksi.txt";
 
-    public static void prosesDaftar(Peserta peserta, Paket paket) {
-        prosesDaftarGUI(peserta, paket, LocalDate.now());
+    public static void prosesDaftar(Peserta peserta, Paket paket) throws IOException {
+        catatTransaksi(peserta, paket, LocalDate.now(), DEFAULT_FILE_LOG);
     }
 
     // Mengembalikan ringkasan struk agar dapat ditampilkan pada Alert GUI sekaligus mencatat log .txt
-    public static String prosesDaftarGUI(Peserta peserta, Paket paket, LocalDate tanggalDaftar) {
+    public static String catatTransaksi(Peserta peserta, Paket paket, LocalDate tanggalDaftar, String pathLog) throws IOException{
         StringBuilder struk = new StringBuilder();
         struk.append("Pendaftar : ").append(peserta.getNama()).append(" (").append(peserta.getId()).append(")\n");
         struk.append("Item     : ").append(paket.getNama()).append("\n");
@@ -25,12 +27,11 @@ public class TransaksiPendaftaran {
             struk.append("Catatan  : paket digital diakses langsung melalui aplikasi.");
         }
 
-        try (FileWriter pipaTulis = new FileWriter("log_transaksi.txt", true)) {
+        try (FileWriter pipaTulis = new FileWriter(pathLog, true)) {
             String log = "[" + tanggalDaftar + "] Pendaftar: " + peserta.getNama()
                     + " (" + peserta.getId() + ") | Item: " + paket.getNama() + "\n";
             pipaTulis.write(log);
-        } catch (IOException e) {
-            struk.append("\n[Peringatan Log] Gagal menulis log_transaksi.txt: ").append(e.getMessage());
+            
         }
 
         return struk.toString();

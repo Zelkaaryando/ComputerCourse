@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
@@ -7,10 +6,10 @@
 <BorderPane prefWidth="960" prefHeight="660"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.mycompany.computercourse.DashboardController">
+            fx:controller="com.mycompany.computercourse.controller.DashboardController">
 
     <fx:define>
-        <ToggleGroup fx:id="tgJenisPaket"/>
+        <ToggleGroup fx:id="tgJenisPaketSalah"/>
     </fx:define>
 
     <!-- TOP: HEADER -->
@@ -35,7 +34,7 @@
 
             <Button fx:id="btnUbahNamaCenter"
                     text="Ubah Nama"
-                    onAction="#handleUbahNamaCenter"/>
+                    onAction="#handleUbahNamaGedung"/>
 
             <Button fx:id="btnSimpanData"
                     text="Simpan (.dat)"
@@ -235,10 +234,6 @@
                                   VBox.vgrow="ALWAYS"/>
 
                         <HBox spacing="10">
-
-                            <Button fx:id="btnPilihAksi"
-                                    text="Aksi Paket"
-                                    onAction="#handlePilihAksi"/>
 
                             <Button fx:id="btnHapusPaket"
                                     text="Hapus Terpilih"

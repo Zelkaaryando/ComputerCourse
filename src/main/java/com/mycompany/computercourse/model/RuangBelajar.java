@@ -1,4 +1,4 @@
-package com.mycompany.computercourse;
+package com.mycompany.computercourse.model;
 
 public class RuangBelajar {
     private String namaKelas;
@@ -10,6 +10,7 @@ public class RuangBelajar {
     }
     
     public void bukaRuangan() {
-        System.out.println("-> [" + namaKelas + "] dibuka. Kapasitas: " + kapasitasRuangan + " Ruangan.");
+        System.out.println("-> [" + namaKelas + "] dibuka. Kapasitas: " + kapasitasRuangan);
     }
+    
 }

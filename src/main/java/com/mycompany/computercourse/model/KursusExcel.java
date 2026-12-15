@@ -1,17 +1,24 @@
-package com.mycompany.computercourse;
+package com.mycompany.computercourse.model;
 
 public class KursusExcel extends Paket implements DapatPraktik, DapatSertifikat {
     private int jumlahRumus;
     
     public KursusExcel(String nama, String tutor, int durasi, int jumlahRumus) throws Exception {
         super(nama, tutor, durasi);
-        if (jumlahRumus <=0) throw new Exception("Jumlah rumus tidak valid (tidak boleh nol atau negatif");
+        if (jumlahRumus <= 0) {
+            throw new IllegalArgumentException("Jumlah rumus tidak boleh nol f");
+        }
         this.jumlahRumus = jumlahRumus;
     }
     
     @Override
     public String getInfoTeks() {
         return String.format("Kursus Excel] Nama: %-15s | tutor: %-10s | Durasi: %d | Rumus: %d Rum%n",
+                          this.nama, this.tutor, this.durasi, this.jumlahRumus);
+    }
+    @Override 
+    public void tampilkanInfo() {
+        System.out.printf("[Kursus Excel] nama: %-15s | Tutor: %-10s | Durasi: %d | Materi: %d Mat%i",
                           this.nama, this.tutor, this.durasi, this.jumlahRumus);
     }
     @Override
@@ -30,7 +37,7 @@ public class KursusExcel extends Paket implements DapatPraktik, DapatSertifikat 
     }
 
     @Override
-    public void tampilkanSertifikat() {
+    public void tampilkanSertifikat(int bintang) {
         System.out.println("Sertifikat Excel: peserta dapat memperoleh sertifikat setelah menyelesaikan kursus.");
     }
 }

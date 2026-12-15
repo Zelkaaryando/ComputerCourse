@@ -1,10 +1,13 @@
-package com.mycompany.computercourse;
+package com.mycompany.computercourse.model;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 
 public abstract class Paket implements Serializable {
     private static final long  seriaVersionUID = 1L;
+    
+    public static final int DURASI_KURSUS_MINIMAL = 45;
+    public static final int DURASI_KURSUS_MAKSIMAL = 180;
     
     protected String nama;
     protected String tutor;
@@ -17,12 +20,18 @@ public abstract class Paket implements Serializable {
     
     public static int totalPaketBerhasilDitambahkan = 0;
     
-    public Paket(String nama, String tutor, int durasi) throws Exception {
-        if (durasi <=0) {
-            throw new Exception("Durasi tidak valid (tidak boleh nol atau negatif");
+    public Paket(String nama, String tutor, int durasi) {
+        if (nama == null || nama.isBlank()) { 
+            throw new IllegalArgumentException("Nama tidak boleh kosong");
         }
-        this.nama = nama;
-        this.tutor = tutor;
+        if (tutor == null || tutor.isBlank()) {
+            throw new IllegalArgumentException("Tutor tidak boleh kosong");
+        }
+        if (durasi < DURASI_KURSUS_MINIMAL || durasi > DURASI_KURSUS_MAKSIMAL) {
+            throw new IllegalArgumentException("Durasi harus berada di antara " + DURASI_KURSUS_MINIMAL + " dan " + DURASI_KURSUS_MAKSIMAL + "!");
+        }
+        this.nama = nama.trim();
+        this.tutor = tutor.trim();
         this.durasi = durasi;
         totalPaketBerhasilDitambahkan++;
     }
@@ -44,18 +53,18 @@ public abstract class Paket implements Serializable {
     public void setTersedia(boolean tersedia) { this.tersedia = tersedia; }
     
     public void tampilkanInfo() {
-        System.out.printf("Judul: %-20s | Pengarang/Penerbit: %-15s | Tahun: %d%n",
+        System.out.printf("Nama: %-20s | Tutor: %-15s | Durasi: %d%n",
                 this.nama, this.tutor, this.durasi);
     }
     
     public String getInfoTeks() {
-        return String.format("Judul: %-20s | Pengarang: %-15s | Tahun: %d%n",
+        return String.format("Nama: %-20s | Judul: %-15s | Durasi: %d%n",
                 this.nama, this.tutor, this.durasi);
     }
     
     public String getDetailLengkap() {
         String tgl = (tanggalMasuk != null) ? tanggalMasuk.toString() : "-";
-        String status = tersedia ? "Tersedia untuk dipinjam" : "Tidak tersedia / Referensi";
+        String status = tersedia ? "Tersedia untuk didaftar" : "Tidak tersedia ";
         return getInfoTeks()
                 + "\nKategori    : " + getKategori()
                 + "\nTanggal Masuk: " + tgl

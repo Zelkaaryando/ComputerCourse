@@ -1,4 +1,4 @@
-package com.mycompany.computercourse;
+package com.mycompany.computercourse.model;
 
 public interface DapatPraktik {
     void lakukanPraktik();
